@@ -1,6 +1,6 @@
 'use strict';
 
-const BOOTH_URL = 'https://seonbom.com/expo?f=ct';
+const BOOTH_URL = 'https://seonbom.com/b/2027-new-year-fortune-card-you-6cw7h';
 
 (function () {
   const logic = globalThis.FortuneLogic;
