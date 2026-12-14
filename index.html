@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 신년운세 카드 - 10초 만에 나오는 나의 한 글자</title>
+  <meta name="description" content="10초 만에 나오는 나의 한 글자. 2027 신년운세 카드를 만들고 친구와 궁합도 보세요.">
+  <meta property="og:title" content="2027 신년운세 카드">
+  <meta property="og:description" content="10초 만에 나오는 나의 한 글자">
+  <meta property="og:image" content="https://creepereye1204.github.io/fortune2027/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://creepereye1204.github.io/fortune2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf1df">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23972436'/%3E%3Ctext x='32' y='47' font-family='serif' font-size='43' fill='%23fff1d6' text-anchor='middle'%3E%E9%81%8B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="logic.js"></script>
+  <script defer src="card.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="entry" aria-labelledby="site-title">
+      <header class="hero">
+        <div class="seal" aria-hidden="true"><span>運</span></div>
+        <h1 id="site-title" tabindex="-1"><span>2027</span> 신년운세 카드</h1>
+        <p>10초 만에 나오는 나의 한 글자</p>
+      </header>
+      <p id="invite" class="invite" hidden>친구가 궁합을 보자고 했어요! 내 정보를 넣으면 둘의 궁합이 나와요</p>
+      <form id="fortune-form" autocomplete="off" aria-describedby="privacy">
+        <div class="fields">
+          <label for="person-name">이름</label>
+          <input id="person-name" type="text" placeholder="이름을 입력해 주세요" required autocomplete="off" dir="auto">
+          <label for="birth">생년월일</label>
+          <input id="birth" type="date" min="1930-01-01" max="2026-12-31" required autocomplete="off">
+          <label for="mbti">MBTI <span class="optional">(선택)</span></label>
+          <select id="mbti">
+            <option value="">선택 안 함</option>
+            <option>ISTJ</option><option>ISFJ</option><option>INFJ</option><option>INTJ</option>
+            <option>ISTP</option><option>ISFP</option><option>INFP</option><option>INTP</option>
+            <option>ESTP</option><option>ESFP</option><option>ENFP</option><option>ENTP</option>
+            <option>ESTJ</option><option>ESFJ</option><option>ENFJ</option><option>ENTJ</option>
+          </select>
+        </div>
+        <p id="privacy" class="privacy">입력한 이름·생년월일은 이 브라우저 안에서만 계산되고, 어디에도 전송·저장되지 않아요.</p>
+        <button id="submit" class="primary" type="submit">내 2027 운세 보기</button>
+        <p id="loading" class="loading" role="status"></p>
+      </form>
+    </section>
+    <section id="results" aria-labelledby="fortune-title" hidden>
+      <article class="fortune paper">
+        <header class="fortune-header">
+          <h1 id="fortune-title" tabindex="-1">2027 나의 한 글자</h1>
+          <p id="identity" dir="auto"></p>
+          <p id="character" class="result-character"></p>
+          <p class="meaning"><strong id="reading"></strong> <span id="meaning"></span></p>
+          <p id="summary" class="summary"></p>
+        </header>
+        <ul id="scores" class="scores"></ul>
+        <dl class="lucky">
+          <div><dt>행운의 색</dt><dd><span id="swatch" class="swatch" aria-hidden="true"></span><span id="color"></span></dd></div>
+          <div><dt>행운의 숫자</dt><dd id="number"></dd></div>
+          <div><dt>행운의 달</dt><dd id="month"></dd></div>
+        </dl>
+        <div class="caution">
+          <h2>올해 이것만은 하지 마세요</h2>
+          <p id="caution"></p>
+        </div>
+      </article>
+      <section class="export" aria-label="운세 카드 이미지">
+        <img id="fortune-image" class="card-image" width="1080" height="1350" alt="저장용 2027 신년운세 카드" hidden>
+        <div class="actions">
+          <button id="save-fortune" type="button" disabled>이미지 저장</button>
+          <button id="share-fortune" type="button" hidden>공유하기</button>
+        </div>
+      </section>
+      <section id="match" aria-labelledby="match-title" hidden>
+        <article class="paper match">
+          <h2 id="match-title">2027 친구 궁합</h2>
+          <p id="match-people" class="match-people" dir="auto"></p>
+          <p class="match-score"><strong id="match-score"></strong><span> / 100</span></p>
+          <p id="match-comment"></p>
+          <h3>케미 키워드</h3>
+          <ul id="keywords" class="keywords"></ul>
+        </article>
+        <section class="export" aria-label="궁합 카드 이미지">
+          <img id="match-image" class="card-image" width="1080" height="1350" alt="저장용 2027 친구 궁합 카드" hidden>
+          <button id="save-match" type="button" disabled>궁합 이미지 저장</button>
+        </section>
+      </section>
+      <div class="result-actions">
+        <button id="invite-friend" type="button" class="primary">친구와 궁합 보기</button>
+        <div id="link-fallback" class="fallback" hidden>
+          <label for="friend-link">궁합 링크</label>
+          <input id="friend-link" type="text" readonly>
+        </div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <button id="reset" class="reset" type="button">처음부터 다시</button>
+        <a id="vote" class="vote" target="_blank" rel="noopener">재밌었다면 선봄 박람회에서 투표해 주세요 👉</a>
+      </div>
+    </section>
+    <noscript><p class="invite">운세 카드를 만들려면 자바스크립트를 켜 주세요.</p></noscript>
+    <footer id="disclaimer">재미로 보는 오락용입니다. 실제 미래·건강·재물과는 관계없어요.</footer>
+  </main>
+</body>
+</html>
